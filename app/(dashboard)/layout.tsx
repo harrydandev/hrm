@@ -1,9 +1,10 @@
 import { AppSidebar } from "@/layout/app-sidebar"
+import { DashboardContainer } from "@/layout/dashboard-container"
+import { DashboardHeader } from "@/layout/dashboard-header"
 
 import {
   SidebarInset,
   SidebarProvider,
-  SidebarTrigger,
 } from "@/components/animate-ui/components/radix/sidebar"
 
 export default function DashboardLayout({
@@ -15,12 +16,9 @@ export default function DashboardLayout({
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-4 border-b border-sidebar-border/50 bg-background px-4">
-          <SidebarTrigger />
-          <div className="flex-1" />
-        </header>
+        <DashboardHeader />
         <main className="flex-1 overflow-auto bg-canvas-soft">
-          <div className="mx-auto max-w-5xl p-6">{children}</div>
+          <DashboardContainer>{children}</DashboardContainer>
         </main>
       </SidebarInset>
     </SidebarProvider>
